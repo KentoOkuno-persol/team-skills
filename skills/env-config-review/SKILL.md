@@ -58,7 +58,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 - 内容:
 - 根拠: <証跡の箇所、設計・申請の項目>
 - 修正案: <具体的に。誰が何を変えるか>
-### Should / Nit / Question
+### Should / Imo / Nit / Question
 
 ## 設計との一致表
 | 項目 | 設計・申請 | 実体 | 判定（一致／相違／確認できない） | 証跡 |
@@ -69,7 +69,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 ## 良い点
 ```
 
-- 重大度は Must／Should／Nit／Question の4段階（`references/checklist.md`）
+- 重大度は Must／Should／Imo／Nit／Question（Q）の5段階（`references/checklist.md`）
 - 指摘には、証跡の箇所と設計・申請の項目を**根拠**として付ける。根拠を示せないものは Question に回す
 - 指摘がない節も「指摘なし」と書いて残す
 

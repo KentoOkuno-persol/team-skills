@@ -64,7 +64,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 - 内容:
 - 根拠: <資料名・章へのリンク。引用は短く>
 - 修正案: <具体的に>
-### Should / Nit / Question
+### Should / Imo / Nit / Question
 
 ## 論点の網羅表
 ## 決定済みの ADR・他の設計書との整合表
@@ -72,7 +72,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 ## 良い点
 ```
 
-- 重大度は Must／Should／Nit／Question の4段階（定義は `references/checklist.md`）
+- 重大度は Must／Should／Imo／Nit／Question（Q）の5段階（定義は `references/checklist.md`）
 - 指摘には必ず**根拠**（どの資料のどの箇所か）を付ける。根拠を示せないものは Question に回す
 - 修正案を具体的に書く。良い点も短く書く
 - 指摘がない節も「指摘なし」と書いて残す
