@@ -56,7 +56,7 @@ IaC の変更の承認前レビューを行う。目的は、**本番への事�
 - 内容:
 - 根拠: <差分、plan の出力、設計書・ADR の箇所>
 - 修正案: <具体的に>
-### Should / Nit / Question
+### Should / Imo / Nit / Question
 
 ## 差分の影響表
 | リソース | 変更（作成／変更／置き換え／削除） | 環境 | 影響 | 判定 |
@@ -69,7 +69,7 @@ IaC の変更の承認前レビューを行う。目的は、**本番への事�
 ## 良い点
 ```
 
-- 重大度は Must／Should／Nit／Question の4段階（`references/checklist.md`）
+- 重大度は Must／Should／Imo／Nit／Question（Q）の5段階（`references/checklist.md`）
 - 指摘には、**ファイルと行**、根拠（差分・plan・設計書の箇所）を付ける。根拠を示せないものは Question に回す
 - 指摘がない節も「指摘なし」と書いて残す
 

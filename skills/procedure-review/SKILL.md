@@ -52,7 +52,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。
 - 内容:
 - 根拠:
 - 修正案: <具体的に。コマンドや確認の文を示す>
-### Should / Nit / Question
+### Should / Imo / Nit / Question
 
 ## 不可逆な操作の一覧
 | 手順 | 操作 | 戻せるか | ロールバックの有無 |
@@ -65,7 +65,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。
 ## 良い点
 ```
 
-- 重大度は Must／Should／Nit／Question の4段階（`references/checklist.md`）
+- 重大度は Must／Should／Imo／Nit／Question（Q）の5段階（`references/checklist.md`）
 - 指摘には根拠（手順の番号、関係する ADR・設計書の箇所）を付ける。根拠を示せないものは Question に回す
 - 指摘がない節も「指摘なし」と書いて残す
 

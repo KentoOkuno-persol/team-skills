@@ -64,7 +64,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 - 内容:
 - 根拠: <設計ルール・ADR・定義の箇所>
 - 修正案: <具体的に。YAML の書き換え例を示す>
-### Should / Nit / Question
+### Should / Imo / Nit / Question
 
 ## 公開後に変えられないものの一覧
 | 項目（URI・識別子・スコープ名・フィールド名・エラーコード） | 決まっているか | 確定の時期 | 備考 |
@@ -75,7 +75,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 ## 良い点
 ```
 
-- 重大度は Must／Should／Nit／Question の4段階（`references/checklist.md`）
+- 重大度は Must／Should／Imo／Nit／Question（Q）の5段階（`references/checklist.md`）
 - 指摘には、**パス（またはスキーマ名）と、ファイル:行**、根拠を付ける。根拠を示せないものは Question に回す
 - 指摘がない節も「指摘なし」と書いて残す
 

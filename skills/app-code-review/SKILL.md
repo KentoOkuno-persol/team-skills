@@ -63,7 +63,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 - 内容:
 - 根拠: <ガイドライン・ADR の箇所。差分の該当箇所>
 - 修正案: <具体的に。コードの書き換え例を示す>
-### Should / Nit / Question
+### Should / Imo / Nit / Question
 
 ## ガイドライン準拠表
 | ルール | 該当する箇所 | 判定（準拠／逸脱／要確認） | 根拠 |
@@ -72,7 +72,7 @@ cloudId は `persol-career-doda-product.atlassian.net`。ページ ID は変わ�
 ## 良い点
 ```
 
-- 重大度は Must／Should／Nit／Question の4段階（`references/checklist.md`）
+- 重大度は Must／Should／Imo／Nit／Question（Q）の5段階（`references/checklist.md`）
 - 指摘には、**ファイルと行**、根拠（ルールの該当箇所、差分）を付ける。根拠を示せないものは Question に回す
 - 指摘がない節も「指摘なし」と書いて残す
 
