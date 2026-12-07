@@ -13,7 +13,7 @@ Phase1.5 のレビュー運用で使う Claude Code のスキル。
 
 ### 事前に必要なもの
 
-- Claude Code
+- Claude Code（CLI、またはデスクトップアプリの Code タブ。デスクトップ版は「デスクトップアプリで使う場合」を参照）
 - Atlassian の MCP（Jira と Confluence に読み書きできること）。`claude mcp list` で `atlassian` が接続済みと出ること。未接続なら、Claude Code の `/mcp` で認証する
 - GitHub CLI（`gh`）。PR の成果物（IaC、OpenAPI、アプリのコード）のレビューで使う。`gh auth status` で確認する
 - このリポジトリを読める GitHub の権限
@@ -47,6 +47,29 @@ Phase1.5 のレビュー運用で使う Claude Code のスキル。
 
 3. Claude Code を再起動し、`/` を入力して `review-request` が候補に出ることを確認する。
 
+### デスクトップアプリで使う場合
+
+Claude のデスクトップアプリ（Mac / Windows）の **Code** タブで使う手順。スキルの中身と置き場所は CLI と同じ。
+
+1. **アプリを入れる**
+   - https://claude.ai/claude-code/desktop-download からダウンロードする（macOS は Intel と Apple Silicon の両対応。Windows は x64 版。ARM64 の Windows は別のインストーラー）。
+   - アプリを起動して Anthropic アカウントでサインインし、**Code** タブを開く。Pro、Max、Ultra、Team、Enterprise のいずれかの契約が要る。Code タブを使うだけなら、Node.js と CLI は要らない。
+   - チャットのタブと Cowork のタブは、`~/.claude/skills/` を読まない。このスキルは **Code タブ**で使う。
+2. **スキルを置く**
+   - 上の「インストール」の手順 1〜2 と同じ。ターミナルで `git clone` し、`~/.claude/skills/` にコピー（またはリンク）する。ターミナルが使えないときは、`skills/` の中の各フォルダを、手で `~/.claude/skills/` にコピーしてもよい。
+   - アプリの再起動は要らない（スキルのフォルダの変更は、セッション中に検知される）。出てこないときは、入力欄で `/reload-skills` を実行する。
+3. **Atlassian の MCP をつなぐ**
+   - 公式ドキュメントに、デスクトップアプリ向けの Atlassian の手順は書かれていない。次のどちらかで試し、**デスクトップアプリで接続できたかを、実機で確認する**。
+     - アプリの設定の Connectors に Atlassian があれば、そこから追加して認証する。
+     - ターミナルから、Atlassian の公式手順のとおりに追加し、Code タブのセッションで `/mcp` を実行して認証する。URL は Atlassian の公式ページ（https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/）で確認する。
+
+       ```sh
+       claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp
+       ```
+   - CLI で追加した設定が、デスクトップアプリの Code タブに共有されるかは、公式ドキュメントに記載がない。見えないときは、Code タブで新しいセッションを開く。それでも見えないときは、アプリを終了して開き直す。
+4. **`gh` を入れる**: ターミナルで `gh auth login` を済ませる。Code タブのセッションで `gh auth status` が通ることを確認する。
+5. **動作確認**: 作業フォルダを選んで新しいセッションを開き、入力欄で `/` を入力して `review-request` が出ることを確認する（**+** → **Slash commands** からも選べる）。`/review-request` を実行すると、成果物の URL と Jira のチケットを尋ねられる。判定結果の確認で必ず止まるので、OK を出さなければ、Jira には何も作られない。
+
 ### 更新
 
 - リンクで置いた場合: `git pull`
@@ -62,5 +85,7 @@ Claude Code で `/review-request` を実行する。成果物の URL と、対�
 | --- | --- |
 | `/review-request` が候補に出ない | `~/.claude/skills/review-request/SKILL.md` があるか。Claude Code を再起動したか |
 | Atlassian に接続できない、権限エラー | `/mcp` で再認証する。Jira と Confluence のサイトに、自分のアカウントの権限があるか |
+| デスクトップアプリで `/review-request` が出ない | Code タブで開いているか（チャットと Cowork のタブは `~/.claude/skills/` を読まない）。`/reload-skills` を実行したか。新しいセッションを開いたか |
+| デスクトップアプリで Atlassian が見えない | Connectors か `/mcp` で追加と認証をしたか。CLI で追加した設定が共有されるかは公式に記載がない。新しいセッションを開くか、アプリを開き直す |
 | PR の成果物が読めない | `gh auth login` を済ませたか。対象のリポジトリを読める権限があるか |
 | 決定記録（ADR）で `adr-review` が見つからない | このリポジトリには含まれていない。別途用意する |
