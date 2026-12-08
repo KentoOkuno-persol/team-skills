@@ -2,7 +2,9 @@
 
 Phase1.5 のレビュー運用で使う Claude Code のスキル。
 
-- 入口: `review-request`（種別・リスク階層・観点の判定、Jira 起票、AI 事前チェックの自動実行、Teams「210_個人顧客サービス」に投げる連絡文の作成）
+- 流れ: `ai-pre-review`（AI 事前レビューの実行と、指摘を Jira のサブタスク1枚にまとめる補助ツール）→ 作成者が結果を確認して成果物を直す → `review-request`（人のレビューの依頼）
+- `ai-pre-review`: 成果物の種別から、下記の種別ごとのレビュースキルを自動で選んで実行し、確認を得てから、指摘を Phase1.5 のタスク直下のサブタスク1枚（`AI事前レビュー（成果物名）`）にまとめて書く。忘れないための置き場で、承認の条件ではない
+- `review-request`: 種別・リスク階層・観点の判定、Jira 起票（人のレビュー、ガイドライン差異チェック）、Teams「210_個人顧客サービス」に投げる連絡文の作成。AI 事前レビューは実行しない（`ai-pre-review` の結果を状況として読む）
 - 種別ごとのレビュー: `design-doc-review` / `procedure-review` / `iac-review` / `guideline-review` / `openapi-review` / `app-code-review` / `env-config-review` / `record-review`
 - `adr-review` は、このリポジトリに含めていない（決定記録のレビュー。別途用意する）
 - レビュアーの名簿は、スキルに書かない。Confluence「Phase1.5 レビュー運用ルール（案）」の6章「レビュアー管理」が正本
@@ -45,7 +47,7 @@ Phase1.5 のレビュー運用で使う Claude Code のスキル。
 
    特定のリポジトリだけで使う場合は、`<そのリポジトリ>/.claude/skills/` に置く。
 
-3. Claude Code を再起動し、`/` を入力して `review-request` が候補に出ることを確認する。
+3. Claude Code を再起動し、`/` を入力して `ai-pre-review` と `review-request` が候補に出ることを確認する。
 
 ### デスクトップアプリで使う場合
 
@@ -68,7 +70,7 @@ Claude のデスクトップアプリ（Mac / Windows）の **Code** タブで�
        ```
    - CLI で追加した設定が、デスクトップアプリの Code タブに共有されるかは、公式ドキュメントに記載がない。見えないときは、Code タブで新しいセッションを開く。それでも見えないときは、アプリを終了して開き直す。
 4. **`gh` を入れる**: ターミナルで `gh auth login` を済ませる。Code タブのセッションで `gh auth status` が通ることを確認する。
-5. **動作確認**: 作業フォルダを選んで新しいセッションを開き、入力欄で `/` を入力して `review-request` が出ることを確認する（**+** → **Slash commands** からも選べる）。`/review-request` を実行すると、成果物の URL と Jira のチケットを尋ねられる。判定結果の確認で必ず止まるので、OK を出さなければ、Jira には何も作られない。
+5. **動作確認**: 作業フォルダを選んで新しいセッションを開き、入力欄で `/` を入力して `ai-pre-review` と `review-request` が出ることを確認する（**+** → **Slash commands** からも選べる）。`/ai-pre-review` または `/review-request` を実行すると、成果物の URL と Jira のチケットを尋ねられる。どちらも、確認で必ず止まるので、OK を出さなければ、Jira には何も作られない。
 
 ### 更新
 
@@ -77,15 +79,15 @@ Claude のデスクトップアプリ（Mac / Windows）の **Code** タブで�
 
 ### 動作確認
 
-Claude Code で `/review-request` を実行する。成果物の URL と、対応する Jira のチケットを尋ねられる。判定結果の確認で必ず止まるので、OK を出さなければ、Jira には何も作られない。
+Claude Code で `/ai-pre-review`（または `/review-request`）を実行する。成果物の URL と、対応する Jira のチケットを尋ねられる。`ai-pre-review` は指摘の起票の確認、`review-request` は判定結果の確認で必ず止まるので、OK を出さなければ、Jira には何も作られない。
 
 ### うまくいかないとき
 
 | 症状 | 確認すること |
 | --- | --- |
-| `/review-request` が候補に出ない | `~/.claude/skills/review-request/SKILL.md` があるか。Claude Code を再起動したか |
+| `/ai-pre-review` や `/review-request` が候補に出ない | `~/.claude/skills/ai-pre-review/SKILL.md`、`~/.claude/skills/review-request/SKILL.md` があるか。Claude Code を再起動したか |
 | Atlassian に接続できない、権限エラー | `/mcp` で再認証する。Jira と Confluence のサイトに、自分のアカウントの権限があるか |
-| デスクトップアプリで `/review-request` が出ない | Code タブで開いているか（チャットと Cowork のタブは `~/.claude/skills/` を読まない）。`/reload-skills` を実行したか。新しいセッションを開いたか |
+| デスクトップアプリで `/ai-pre-review` や `/review-request` が出ない | Code タブで開いているか（チャットと Cowork のタブは `~/.claude/skills/` を読まない）。`/reload-skills` を実行したか。新しいセッションを開いたか |
 | デスクトップアプリで Atlassian が見えない | Connectors か `/mcp` で追加と認証をしたか。CLI で追加した設定が共有されるかは公式に記載がない。新しいセッションを開くか、アプリを開き直す |
 | PR の成果物が読めない | `gh auth login` を済ませたか。対象のリポジトリを読める権限があるか |
 | 決定記録（ADR）で `adr-review` が見つからない | このリポジトリには含まれていない。別途用意する |
